@@ -57,11 +57,11 @@ const PROJECTS = [
     num: "02",
     eyebrow: "Lead Developer · Academic Management ERP",
     title: "Acharya Ecosystem",
-    desc: "A full-scale institutional academic platform featuring 70+ secure REST APIs, automated attendance tracking completed in under 60 seconds, role-based workflows, and an integrated autonomous assistant. Actively serving 1,700+ registered students and 50+ faculty members.",
+    desc: "A full-scale institutional academic platform featuring 70+ secure REST APIs, automated attendance tracking completed in under 60 seconds, role-based workflows, and an integrated autonomous assistant. Previously served 1,700+ registered students and 50+ faculty members.",
     tags: ["Django REST", "PostgreSQL", "React", "GitHub Actions", "GHCR / Watchtower"],
     metricVal: "1,700+",
-    metricLabel: "Active users",
-    href: "https://aacharya.vitharn.com/",
+    metricLabel: "Registered users",
+    href: null,
     accent: "tc-violet",
   },
   {
@@ -83,7 +83,7 @@ const PROJECTS = [
     tags: ["Next.js", "Flutter / Dart", "Supabase", "Vercel", "Multi-tenant"],
     metricVal: "Production",
     metricLabel: "Active customers",
-    href: "https://app.vitharn.com/",
+    href: "https://erp.vitharn.in/",
     accent: "tc-blue",
   },
 ];
@@ -597,7 +597,7 @@ export default function AadisheshuPortfolio() {
               <div className="ak-stat-num">
                 <CountUp target={1700} suffix="+" />
               </div>
-              <div className="ak-stat-label">Active Users on Acharya ERP</div>
+              <div className="ak-stat-label">Registered Users on Acharya ERP</div>
             </div>
             <div className="ak-stat-item">
               <div className="ak-stat-num">
@@ -623,15 +623,9 @@ export default function AadisheshuPortfolio() {
           </div>
 
           <div className="ak-projects-list">
-            {PROJECTS.map((proj) => (
-              <a
-                key={proj.title}
-                href={proj.href}
-                target={proj.href.startsWith("http") ? "_blank" : undefined}
-                rel={proj.href.startsWith("http") ? "noreferrer" : undefined}
-                className="ak-project-card ak-reveal"
-                aria-label={`View project: ${proj.title}`}
-              >
+            {PROJECTS.map((proj) => {
+              const content = (
+                <>
                 <div className="ak-proj-num">{proj.num}</div>
 
                 <div>
@@ -650,12 +644,38 @@ export default function AadisheshuPortfolio() {
                     <div className="ak-proj-metric-val">{proj.metricVal}</div>
                     <div className="ak-proj-metric-lbl">{proj.metricLabel}</div>
                   </div>
-                  <div className="ak-proj-link-btn">
-                    <ArrowUpRight size={18} />
-                  </div>
+                  {proj.href ? (
+                    <div className="ak-proj-link-btn">
+                      <ArrowUpRight size={18} />
+                    </div>
+                  ) : (
+                    <span className="ak-proj-metric-lbl">Public demo unavailable</span>
+                  )}
                 </div>
-              </a>
-            ))}
+                </>
+              );
+
+              return proj.href ? (
+                <a
+                  key={proj.title}
+                  href={proj.href}
+                  target={proj.href.startsWith("http") ? "_blank" : undefined}
+                  rel={proj.href.startsWith("http") ? "noreferrer" : undefined}
+                  className="ak-project-card ak-reveal"
+                  aria-label={`View project: ${proj.title}`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <article
+                  key={proj.title}
+                  className="ak-project-card ak-reveal"
+                  aria-label={`Project case study: ${proj.title}`}
+                >
+                  {content}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
