@@ -30,26 +30,26 @@ import "./portfolio.css";
    DATA
 ───────────────────────────────────────────────── */
 
-const TELEMETRY_SERVICES = [
-  { name: "nova_backend_http", status: "ONLINE", uptime: "Up 4d" },
-  { name: "rubix_llama (Gemma 4B)", status: "ONLINE", uptime: "Up 4d" },
-  { name: "nidhi-live-data-plane", status: "ONLINE", uptime: "Up 4d" },
-  { name: "nova_kokoro (TTS)", status: "ONLINE", uptime: "Up 4d" },
-  { name: "vitharn-platform-disha_api", status: "ONLINE", uptime: "Up 28h" },
-  { name: "nova_frontend", status: "ONLINE", uptime: "Up 4d" },
-  { name: "rubix_web", status: "ONLINE", uptime: "Up 4d" },
-  { name: "umami-analytics", status: "ONLINE", uptime: "Up 4d" },
+const ARCHITECTURE_SERVICES = [
+  { name: "nova_backend_http", role: "Backend API" },
+  { name: "rubix_llama (Gemma 4B)", role: "AI inference" },
+  { name: "nidhi-live-data-plane", role: "Data plane" },
+  { name: "nova_kokoro (TTS)", role: "Speech engine" },
+  { name: "vitharn-platform-disha_api", role: "Application API" },
+  { name: "nova_frontend", role: "Frontend" },
+  { name: "rubix_web", role: "Web platform" },
+  { name: "umami-analytics", role: "Analytics" },
 ];
 
 const PROJECTS = [
   {
     num: "01",
-    eyebrow: "Rubix · Self-Hosted AI Learning Platform",
+    eyebrow: "Rubik’s IT Solutions · Self-Hosted AI Learning Platform",
     title: "Nova My Mentor",
     desc: "An AI-native learning platform that turns student behaviour and academic data into personalized explanations and parent intervention reports. Runs a self-hosted Gemma 4B LLM (4-bit quantized) via llama.cpp and a Kokoro TTS microservice — zero third-party API dependencies, completely owned infrastructure.",
     tags: ["Python / Django", "Local LLM (Gemma 4B)", "Kokoro TTS", "Docker", "Redis"],
-    metricVal: "Live",
-    metricLabel: "Production platform",
+    metricVal: "Production",
+    metricLabel: "Delivered platform",
     href: "https://novamymentor.cloud/",
     accent: "tc-green",
   },
@@ -90,10 +90,10 @@ const PROJECTS = [
 
 const EXPERIENCES = [
   {
-    date: "Mar 2026 — Present",
+    date: "Mar 2026 — Sep 2026",
     role: "Founding Engineer",
-    company: "Rubix IT Solution Pvt. Ltd.",
-    body: "First engineer. Architected and deployed the core Nova My Mentor platform (custom LLM inference pipeline, TTS microservice, student analytics), Acharya ERP (70+ REST endpoints, 1,700+ users), and Nidhi DBaaS. Maintain a production VPS fleet running 15+ containerized services.",
+    company: "Rubik’s IT Solutions",
+    body: "First engineer. Architected and deployed the core Nova My Mentor platform (custom LLM inference pipeline, TTS microservice, student analytics), Acharya ERP (70+ REST endpoints, 1,700+ users), and Nidhi DBaaS. Managed a production VPS fleet running 15+ containerized services.",
     tags: ["Full-Stack", "AI/LLM Infra", "DevOps & SRE", "Platform Engineering"],
   },
   {
@@ -343,11 +343,11 @@ export default function AadisheshuPortfolio() {
     }
   };
 
-  const tickerItems = [...TELEMETRY_SERVICES, ...TELEMETRY_SERVICES];
+  const tickerItems = [...ARCHITECTURE_SERVICES, ...ARCHITECTURE_SERVICES];
 
   return (
     <div className="ak-root" data-theme={theme} id="top">
-      {/* ── LIVE TELEMETRY TICKER ── */}
+      {/* ── ARCHITECTURE EXAMPLES TICKER ── */}
       <div className="telemetry-ticker" aria-hidden="true">
         <div className="telemetry-track">
           {tickerItems.map((item, idx) => (
@@ -355,7 +355,7 @@ export default function AadisheshuPortfolio() {
               <span className="telemetry-pulse" />
               <span className="telemetry-name">{item.name}</span>
               <span>—</span>
-              <span className="telemetry-stat">{item.uptime}</span>
+              <span className="telemetry-stat">{item.role}</span>
             </div>
           ))}
         </div>
@@ -368,7 +368,7 @@ export default function AadisheshuPortfolio() {
             <div className="ak-logo">AK</div>
             <div className="ak-brand-text">
               <span className="ak-brand-name">Aadisheshu Konga</span>
-              <span className="ak-brand-role">Founding Engineer · Rubix</span>
+              <span className="ak-brand-role">Founder · Vitharn</span>
             </div>
           </a>
 
@@ -407,7 +407,7 @@ export default function AadisheshuPortfolio() {
             <div className="ak-reveal is-visible">
               <div className="ak-hero-badge">
                 <span className="ak-badge-dot" />
-                <span>Founding Engineer · Systems Architect</span>
+                <span>Software Engineer · Systems Architect</span>
               </div>
 
               <h1 className="ak-hero-title">
@@ -436,8 +436,8 @@ export default function AadisheshuPortfolio() {
               </div>
             </div>
 
-            {/* Right Live Production Terminal with Interactive Tabs */}
-            <div className="ak-terminal-card ak-reveal is-visible" aria-label="Production Telemetry Console">
+            {/* Right Illustrative Architecture Terminal with Interactive Tabs */}
+            <div className="ak-terminal-card ak-reveal is-visible" aria-label="Illustrative architecture console — not live telemetry">
               <div className="ak-term-header">
                 <div className="ak-term-dots">
                   <span className="ak-term-dot ak-dot-red" />
@@ -468,7 +468,7 @@ export default function AadisheshuPortfolio() {
                 </div>
 
                 <div className="ak-term-status">
-                  <span className="ak-badge-dot" /> LIVE
+                  EXAMPLE
                 </div>
               </div>
 
@@ -478,45 +478,45 @@ export default function AadisheshuPortfolio() {
                   <>
                     <div className="term-row">
                       <span className="term-prompt">$</span>
-                      <span className="term-cmd">docker ps --format &quot;table &#123;&#123;.Names&#125;&#125; \t &#123;&#123;.Status&#125;&#125;&quot;</span>
+                      <span className="term-cmd">docker ps — illustrative service inventory</span>
                     </div>
                     <div style={{ height: 8 }} />
                     <div className="term-container-row">
                       <span className="tc-name tc-green">nova_backend_http</span>
-                      <span className="tc-uptime">Up 4 days (healthy)</span>
+                      <span className="tc-uptime">Backend API</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-green">nova_frontend</span>
-                      <span className="tc-uptime">Up 4 days (healthy)</span>
+                      <span className="tc-uptime">Frontend</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-violet">rubix_llama (Gemma 4B)</span>
-                      <span className="tc-uptime">Up 4 days (healthy)</span>
+                      <span className="tc-uptime">AI inference</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-violet">nova_kokoro (TTS engine)</span>
-                      <span className="tc-uptime">Up 4 days (healthy)</span>
+                      <span className="tc-uptime">Speech engine</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-amber">nidhi-live-data-plane</span>
-                      <span className="tc-uptime">Up 4 days (healthy)</span>
+                      <span className="tc-uptime">Data plane</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-amber">nidhi-production-minio</span>
-                      <span className="tc-uptime">Up 17 hours</span>
+                      <span className="tc-uptime">Object storage</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-blue">vitharn-platform-disha</span>
-                      <span className="tc-uptime">Up 28 hours</span>
+                      <span className="tc-uptime">Application API</span>
                     </div>
                     <div className="term-container-row">
                       <span className="tc-name tc-blue">rubix_web</span>
-                      <span className="tc-uptime">Up 4 days</span>
+                      <span className="tc-uptime">Web platform</span>
                     </div>
                     <div style={{ height: 8 }} />
                     <div className="term-row">
                       <span className="term-prompt">$</span>
-                      <span style={{ color: "var(--accent)" }}>✓ All 15+ microservices nominal</span>
+                      <span style={{ color: "var(--accent)" }}>Illustrative inventory — not live monitoring</span>
                     </div>
                   </>
                 )}
@@ -525,12 +525,12 @@ export default function AadisheshuPortfolio() {
                   <>
                     <div className="term-row">
                       <span className="term-prompt">$</span>
-                      <span className="term-cmd">cat /etc/rubix/topology.json</span>
+                      <span className="term-cmd">cat example-topology.json</span>
                     </div>
                     <div style={{ height: 8 }} />
                     <div style={{ color: "#a78bfa", fontSize: 11 }}>
                       &#123;<br />
-                      &nbsp;&nbsp;&quot;cluster&quot;: &quot;proserver.vitharn.internal&quot;,<br />
+                      &nbsp;&nbsp;&quot;cluster&quot;: &quot;illustrative deployment&quot;,<br />
                       &nbsp;&nbsp;&quot;llm_inference&quot;: &quot;llama.cpp (Gemma-4B-Instruct-Q4)&quot;,<br />
                       &nbsp;&nbsp;&quot;tts_engine&quot;: &quot;Kokoro-82M ONNX&quot;,<br />
                       &nbsp;&nbsp;&quot;storage&quot;: &quot;MinIO S3 + Postgres (Streaming Standby)&quot;,<br />
@@ -548,11 +548,11 @@ export default function AadisheshuPortfolio() {
                     </div>
                     <div style={{ height: 8 }} />
                     <div style={{ color: "#94a3b8", fontSize: 11, lineHeight: 1.7 }}>
-                      <span style={{ color: "var(--accent)" }}>OS:</span> Ubuntu 22.04 LTS x86_64<br />
-                      <span style={{ color: "var(--accent)" }}>Uptime:</span> 4 days, 18 hours, 32 mins<br />
-                      <span style={{ color: "var(--accent)" }}>Containers:</span> 15 (all running, 0 paused)<br />
-                      <span style={{ color: "var(--accent)" }}>Reverse Proxy:</span> Nginx 1.24 SSL / HTTP/2<br />
-                      <span style={{ color: "var(--accent)" }}>Memory Load:</span> 64% allocated / healthy
+                      <span style={{ color: "var(--accent)" }}>OS:</span> Linux x86_64<br />
+                      <span style={{ color: "var(--accent)" }}>Containers:</span> Docker / Compose<br />
+                      <span style={{ color: "var(--accent)" }}>Deployment:</span> GHCR / Watchtower<br />
+                      <span style={{ color: "var(--accent)" }}>Reverse Proxy:</span> Nginx / TLS<br />
+                      <span style={{ color: "var(--accent)" }}>Reliability:</span> Backups &amp; health checks
                     </div>
                   </>
                 )}
@@ -561,15 +561,15 @@ export default function AadisheshuPortfolio() {
               <div className="ak-term-footer">
                 <div className="ak-term-stat">
                   <div className="ak-term-stat-val">15+</div>
-                  <div className="ak-term-stat-lbl">Containers</div>
+                  <div className="ak-term-stat-lbl">Containers Managed</div>
                 </div>
                 <div className="ak-term-stat">
-                  <div className="ak-term-stat-val">4d+</div>
-                  <div className="ak-term-stat-lbl">Cluster Uptime</div>
+                  <div className="ak-term-stat-val">CI/CD</div>
+                  <div className="ak-term-stat-lbl">Automation</div>
                 </div>
                 <div className="ak-term-stat">
-                  <div className="ak-term-stat-val">0</div>
-                  <div className="ak-term-stat-lbl">Failed Probes</div>
+                  <div className="ak-term-stat-val">DBaaS</div>
+                  <div className="ak-term-stat-lbl">Data Platform</div>
                 </div>
               </div>
             </div>
@@ -585,7 +585,7 @@ export default function AadisheshuPortfolio() {
               <div className="ak-stat-num">
                 <CountUp target={15} suffix="+" />
               </div>
-              <div className="ak-stat-label">Live Production Containers</div>
+              <div className="ak-stat-label">Production Containers Managed</div>
             </div>
             <div className="ak-stat-item">
               <div className="ak-stat-num">
@@ -618,7 +618,7 @@ export default function AadisheshuPortfolio() {
             </div>
             <h2 className="ak-section-title">Production Systems &amp; Platforms</h2>
             <p className="ak-section-subtitle">
-              Systems designed, implemented, and maintained in live production — serving real users, handling actual load, and architected for high reliability.
+              Selected systems designed, implemented, and maintained in production — built to serve real users, handle operational load, and support reliability.
             </p>
           </div>
 
@@ -745,7 +745,7 @@ export default function AadisheshuPortfolio() {
                     <div>
                       <h4 className="ak-sys-title">Owned AI &amp; Local Inference</h4>
                       <p className="ak-sys-desc">
-                        Rather than depending on costly external AI APIs with unpredictable latencies, I run local models (Gemma 4B via llama.cpp) and microservices (Kokoro TTS) directly on hardware.
+                        For self-hosted AI projects, I deployed local models (Gemma 4B via llama.cpp) and microservices (Kokoro TTS) directly on hardware.
                       </p>
                     </div>
                   </div>
@@ -755,7 +755,7 @@ export default function AadisheshuPortfolio() {
                     <div>
                       <h4 className="ak-sys-title">End-to-End Accountability</h4>
                       <p className="ak-sys-desc">
-                        Writing code is only 30% of the job. I monitor container memory thresholds, configure reverse proxies, manage streaming backups, and ensure uptime across all platform layers.
+                        Software delivery goes beyond code. My work has included monitoring container memory thresholds, configuring reverse proxies, managing streaming backups, and improving reliability across platform layers.
                       </p>
                     </div>
                   </div>
@@ -845,7 +845,7 @@ export default function AadisheshuPortfolio() {
       <footer className="ak-footer">
         <div className="ak-container">
           <div className="ak-footer-inner">
-            <span>© 2026 Aadisheshu Konga. All systems operational.</span>
+            <span>© 2026 Aadisheshu Konga. Engineering portfolio.</span>
             <a href="#top" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
               Back to top <ArrowUpRight size={13} />
             </a>
